@@ -7,9 +7,9 @@ var fighting: bool = false
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player" and not fighting:
+		fighting = true
 		var main_node = get_tree().root.get_node("Main")
-		await main_node.player_move_start(Vector2(-912, 191), false)
+		await main_node.player_move_start(Vector2(-909, 223), false)
 		main_node.change_camera(Rect2(-1312, -128, 800, 480), 1.44)
 		await main_node.player_move_end()
 		fight_start.emit()
-		fighting = true
