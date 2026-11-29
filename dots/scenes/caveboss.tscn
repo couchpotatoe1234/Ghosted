@@ -27,3 +27,6 @@ shape = SubResource("RectangleShape2D_bwsh6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1466153096]
 shape = SubResource("RectangleShape2D_y2sm4")
+
+[node name="StateTimer" type="Timer" parent="." unique_id=541713133]
+one_shot = true
