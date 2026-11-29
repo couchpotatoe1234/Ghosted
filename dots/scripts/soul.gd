@@ -3,10 +3,17 @@ extends Area2D
 @onready var prompt: Label = $Label
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
-@export var npc_name: String = "legler"
+@export var npc_name: String = "???"
 @export var dialogue: Array[String] = [
-	"Lucas:	alr	u fix soul guy	and i fix a couple things with mtr4 that annoy me	lie the fact that you put a fjking platform in the parallax2d thingadi:	whoopsLucas:	and u know you dont need to spam 50 respawn points onto each platform right	and then forget abt all the other platforms",
-	"yes or nooo"
+	"...",
+	"need something?",
+	"if you must, take it and leave...  it will cost you though",
+	"atleast" + str(GameManager.healcost)
+]
+@export var dialogue1: Array[String] = [
+	"...",
+	"ur back...",
+	""
 ]
 
 var player_in_range: bool = false
@@ -27,8 +34,14 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if player_in_range:
 		if Input.is_action_just_pressed("up"):
-			Dialogue.start_dialogue("Soul", dialogue, true)
-			
+			if GameManager.soultalk == 0:
+				Dialogue.start_dialogue(npc_name, dialogue, true)
+				GameManager.soultalk += 1
+			else:
+				Dialogue.start_dialogue(npc_name, dialogue1, true)
+				GameManager.soultalk += 1
+				GameManager.healcost += GameManager.soultalk*10
+			#677
 			var answer: bool = await Dialogue.choice_selected
 			
 			if answer:

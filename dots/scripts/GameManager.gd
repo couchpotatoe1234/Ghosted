@@ -2,7 +2,7 @@ extends Node
 
 var controls_allowed = true
 var last_save_point = Vector2(0, 10)
-var last_level = "res://scenes/rooms/cave2.tscn"
+var last_level = "res://scenes/rooms/cave1.tscn"
 var save_facing: bool = false
 var player_x: float = 0
 var last_respawn_position: Vector2 = Vector2.ZERO
@@ -16,6 +16,8 @@ var hitstop_id: int = 0
 var has_boss: bool
 var boss_defeated := false
 var defeatedBoss : Array[CharacterBody2D] = []
+var soultalk: int = 0
+var healcost: int = 10
 signal money_changed(new: int)
 
 func hitstop(duration: float, magnitude: float = 0.0) -> void:
