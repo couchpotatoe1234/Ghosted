@@ -2,16 +2,61 @@
 
 [ext_resource type="Script" uid="uid://c5utlvlxsik22" path="res://scripts/caveboss.gd" id="1_y2sm4"]
 
+[sub_resource type="Animation" id="Animation_y2sm4"]
+resource_name = "ceiling_burrow"
+
+[sub_resource type="Animation" id="Animation_pkwej"]
+resource_name = "ceiling_emerge"
+
+[sub_resource type="Animation" id="Animation_cwemg"]
+resource_name = "dash"
+
+[sub_resource type="Animation" id="Animation_83gvj"]
+resource_name = "floor_burrow"
+
+[sub_resource type="Animation" id="Animation_otx5q"]
+resource_name = "floor_emerge"
+
+[sub_resource type="Animation" id="Animation_tgw8a"]
+resource_name = "idle"
+
+[sub_resource type="Animation" id="Animation_ferga"]
+resource_name = "jump"
+
+[sub_resource type="Animation" id="Animation_scn3r"]
+resource_name = "melee1"
+
+[sub_resource type="Animation" id="Animation_7d564"]
+resource_name = "melee2"
+
+[sub_resource type="Animation" id="Animation_l8clb"]
+resource_name = "ranged"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0swqv"]
+_data = {
+&"ceiling_burrow": SubResource("Animation_y2sm4"),
+&"ceiling_emerge": SubResource("Animation_pkwej"),
+&"dash": SubResource("Animation_cwemg"),
+&"floor_burrow": SubResource("Animation_83gvj"),
+&"floor_emerge": SubResource("Animation_otx5q"),
+&"idle": SubResource("Animation_tgw8a"),
+&"jump": SubResource("Animation_ferga"),
+&"melee1": SubResource("Animation_scn3r"),
+&"melee2": SubResource("Animation_7d564"),
+&"ranged": SubResource("Animation_l8clb")
+}
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gkdic"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bwsh6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y2sm4"]
 
-[node name="caveboss" type="CharacterBody2D" unique_id=1596995401]
+[node name="caveboss" type="CharacterBody2D" unique_id=1596995401 groups=["pauseable"]]
 script = ExtResource("1_y2sm4")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=239029240]
+libraries/ = SubResource("AnimationLibrary_0swqv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1125311594]
 shape = SubResource("RectangleShape2D_gkdic")

@@ -445,8 +445,10 @@ position = Vector2(-890, 26)
 
 [connection signal="fight_end" from="." to="Gate1" method="_on_fight_end"]
 [connection signal="fight_end" from="." to="Gate2" method="_on_fight_end"]
+[connection signal="fight_end" from="." to="caveboss" method="_on_fight_end"]
 [connection signal="fight_start" from="." to="Gate1" method="_on_fight_start"]
 [connection signal="fight_start" from="." to="Gate2" method="_on_fight_start"]
+[connection signal="fight_start" from="." to="caveboss" method="_on_fight_start"]
 [connection signal="animation_finished" from="Gate1/AnimationPlayer" to="Gate1" method="_on_animation_finished"]
 [connection signal="area_entered" from="Gate1/hitbox" to="Gate1" method="_on_hitbox_area_entered"]
 [connection signal="animation_finished" from="Gate2/AnimationPlayer" to="Gate2" method="_on_animation_finished"]
