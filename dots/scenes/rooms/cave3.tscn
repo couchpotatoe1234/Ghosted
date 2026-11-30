@@ -1,17 +1,17 @@
-[gd_scene format=4 uid="uid://ug30agdvwsm"]
+[gd_scene format=4 uid="uid://blny2fja5sywx"]
 
 [ext_resource type="Texture2D" uid="uid://ci36atarfkeka" path="res://Assets/sprites/CaveBG.png" id="1_cqeoa"]
-[ext_resource type="Script" path="res://scripts/room_scripts/cave_3.gd" id="1_um8wg"]
+[ext_resource type="Script" uid="uid://bf7sjeigv75g0" path="res://scripts/room_scripts/cave_3.gd" id="1_um8wg"]
 [ext_resource type="TileSet" uid="uid://dupvbuyhtcj0p" path="res://Assets/Other/CaveTiles.tres" id="2_aaxgn"]
 [ext_resource type="PackedScene" uid="uid://e26n3ywyf7k3" path="res://scenes/platforms/platform_1.tscn" id="3_1q60n"]
 [ext_resource type="PackedScene" uid="uid://cmhw68yync6xc" path="res://scenes/platforms/platform_2.tscn" id="4_um8wg"]
 [ext_resource type="PackedScene" uid="uid://ewa82o21ksc1" path="res://scenes/platforms/platform_3.tscn" id="5_m1py2"]
 [ext_resource type="PackedScene" uid="uid://brmdxueplqg21" path="res://scenes/platforms/platform_4.tscn" id="6_120ok"]
-[ext_resource type="Texture2D" path="res://Assets/sprites/doorway.png" id="8_m1py2"]
-[ext_resource type="Script" path="res://scripts/gate_1.gd" id="8_oa4wl"]
+[ext_resource type="Texture2D" uid="uid://ue5evn3xlsy4" path="res://Assets/sprites/doorway.png" id="8_m1py2"]
+[ext_resource type="Script" uid="uid://0ws1175nsioc" path="res://scripts/gate_1.gd" id="8_oa4wl"]
 [ext_resource type="AudioStream" uid="uid://dnymbho0tvdxp" path="res://Assets/sounds/clang.wav" id="9_120ok"]
-[ext_resource type="AudioStream" path="res://Assets/sounds/gate-close.wav" id="11_suclw"]
-[ext_resource type="PackedScene" path="res://scenes/caveboss.tscn" id="12_svwkc"]
+[ext_resource type="AudioStream" uid="uid://7x25frwuhr70" path="res://Assets/sounds/gate-close.wav" id="11_suclw"]
+[ext_resource type="PackedScene" uid="uid://ccp37qqgxcjji" path="res://scenes/caveboss.tscn" id="12_svwkc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_381av"]
 size = Vector2(8, 32)

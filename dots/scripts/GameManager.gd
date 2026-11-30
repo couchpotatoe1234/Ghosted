@@ -9,13 +9,15 @@ var last_respawn_position: Vector2 = Vector2.ZERO
 var hitstop_active: bool = false
 var current_hitstop_duration: float = 0.0
 var can_pause = false
-var heals = 2
+var heals = 20
 var coins: int = 0
 var health: int = 5
 var hitstop_id: int = 0
 var has_boss: bool
 var boss_defeated := false
 var defeatedBoss : Array[CharacterBody2D] = []
+var soultalk: int = 0
+var healcost: int = 10
 signal money_changed(new: int)
 
 func hitstop(duration: float, magnitude: float = 0.0) -> void:
@@ -45,6 +47,7 @@ func add_money(amount: int) -> void:
 #mtr1 = 81, -61
 #mtr2 = 75, -91
 #mtr3 = 0, 0
+#mtr4 = -50, -300
 #bar_trans = 
 #Shop-Trans = -623, 159
 
@@ -55,3 +58,4 @@ var block2_broken = false
 
 var coin_cache_1 = false
 var coin_cache_2 = false
+var coin_cache_3 = false

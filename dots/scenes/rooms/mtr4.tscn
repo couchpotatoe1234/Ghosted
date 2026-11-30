@@ -1,9 +1,12 @@
 [gd_scene format=4 uid="uid://d1o61adeit2p5"]
 
-[ext_resource type="Script" uid="uid://u161dkkgndv5" path="res://scenes/rooms/mtr4.gd" id="1_0vu0x"]
+[ext_resource type="Script" uid="uid://u161dkkgndv5" path="res://scripts/room_scripts/mtr_4.gd" id="1_0vu0x"]
 [ext_resource type="Texture2D" uid="uid://d08nvv7jojlda" path="res://Assets/sprites/MountainBG.png" id="2_0bmlo"]
 [ext_resource type="Texture2D" uid="uid://cr3mu53n1m4ji" path="res://Assets/sprites/MTRTileSheet.png" id="3_0bmlo"]
 [ext_resource type="Texture2D" uid="uid://cr77ffttbmtn" path="res://Assets/sprites/TileSheet.png" id="3_g1w1u"]
+[ext_resource type="PackedScene" uid="uid://beo3miagmv876" path="res://scenes/respawn_point.tscn" id="5_g1w1u"]
+[ext_resource type="Texture2D" uid="uid://c4ahq4ccx0ucj" path="res://Assets/sprites/TransitionSprite.png" id="6_1gsx5"]
+[ext_resource type="Script" uid="uid://lx80i7vf2l3h" path="res://scripts/transition_scripts/mtr4-mtr5.gd" id="6_iccve"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g1w1u"]
 texture = ExtResource("3_0bmlo")
@@ -182,6 +185,9 @@ terrain_set_0/terrain_0/color = Color(0, 0, 0, 1)
 sources/2 = SubResource("TileSetAtlasSource_1gsx5")
 sources/0 = SubResource("TileSetAtlasSource_g1w1u")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iccve"]
+size = Vector2(23, 114.5)
+
 [node name="Node2D" type="Node2D" unique_id=479226690]
 script = ExtResource("1_0vu0x")
 
@@ -242,3 +248,54 @@ z_index = 1
 position = Vector2(2514, -85)
 tile_map_data = PackedByteArray("AAC0/wIAAAAAAAAAAACx/wIAAAADAAAAAAC1/wIAAAABAAAAAAC2/wIAAAACAAAAAAC3/wIAAAABAAAAAACv/wIAAAABAAAAAACw/wIAAAACAAAAAACt/wIAAAABAAAAAACu/wIAAAACAAAAAACr/wIAAAABAAAAAACs/wIAAAACAAAAAACp/wIAAAABAAAAAACq/wIAAAACAAAAAACn/wIAAAABAAAAAACo/wIAAAACAAAAAAC0/wMAAAAAAAEAAACx/wMAAAADAAEAAAC1/wMAAAABAAEAAAC2/wMAAAACAAEAAAC3/wMAAAABAAEAAAC3/wQAAAABAAEAAAC1/wUAAAABAAEAAAC2/wUAAAACAAEAAAC1/wYAAAABAAEAAAC2/wYAAAACAAEAAAC1/wcAAAABAAEAAAC2/wcAAAACAAEAAAC1/wQAAAABAAEAAAC2/wQAAAACAAEAAACv/wMAAAABAAEAAACw/wMAAAACAAEAAACv/wQAAAABAAEAAACw/wQAAAACAAEAAACv/wUAAAABAAEAAACw/wUAAAACAAEAAACv/wYAAAABAAEAAACw/wYAAAACAAEAAACv/wcAAAABAAEAAACw/wcAAAACAAEAAACv/wgAAAABAAEAAACw/wgAAAACAAEAAACv/wkAAAABAAIAAACw/wkAAAACAAIAAACt/wMAAAABAAEAAACu/wMAAAACAAEAAACt/wQAAAABAAEAAACu/wQAAAACAAEAAACt/wUAAAABAAEAAACu/wUAAAACAAEAAACt/wYAAAABAAEAAACu/wYAAAACAAEAAACt/wcAAAABAAEAAACu/wcAAAACAAEAAACt/wgAAAABAAEAAACu/wgAAAACAAEAAACt/wkAAAABAAIAAACu/wkAAAACAAIAAACr/wMAAAABAAEAAACs/wMAAAACAAEAAACr/wQAAAABAAEAAACs/wQAAAACAAEAAACr/wUAAAABAAEAAACs/wUAAAACAAEAAACr/wYAAAABAAEAAACs/wYAAAACAAEAAACr/wcAAAABAAEAAACs/wcAAAACAAEAAACp/wMAAAABAAEAAACq/wMAAAACAAEAAACp/wQAAAABAAEAAACq/wQAAAACAAEAAACp/wUAAAABAAEAAACq/wUAAAACAAEAAACp/wYAAAABAAEAAACq/wYAAAACAAEAAACp/wcAAAABAAEAAACq/wcAAAACAAEAAACp/wgAAAABAAEAAACq/wgAAAABAAEAAACp/wkAAAABAAIAAACq/wkAAAACAAIAAACn/wMAAAABAAEAAACo/wMAAAACAAEAAACn/wQAAAABAAEAAACo/wQAAAACAAEAAACn/wUAAAABAAEAAACo/wUAAAACAAEAAACn/wYAAAABAAEAAACo/wYAAAACAAEAAACn/wcAAAABAAEAAACo/wcAAAACAAEAAACn/wgAAAABAAEAAACo/wgAAAACAAEAAACx/wQAAAADAAEAAACx/wUAAAADAAEAAACx/wYAAAADAAEAAACx/wcAAAADAAEAAACx/wgAAAADAAEAAAC0/wQAAAAAAAEAAAC0/wUAAAAAAAEAAAC0/wYAAAAAAAEAAAC0/wcAAAAAAAEAAAC0/wgAAAAAAAEAAAC3/wUAAAABAAEAAAC3/wYAAAABAAEAAAC3/wcAAAABAAEAAAC3/wgAAAABAAEAAAC3/wkAAAACAAIAAAC1/wgAAAABAAEAAAC2/wgAAAABAAEAAACs/wgAAAABAAEAAACr/wgAAAABAAEAAAC0/wkAAAAAAAIAAACx/wkAAAADAAIAAAC1/wkAAAABAAIAAAC2/wkAAAABAAIAAACr/wkAAAABAAIAAACs/wkAAAACAAIAAACn/wkAAAABAAIAAACo/wkAAAACAAIAAAA=")
 tile_set = SubResource("TileSet_iccve")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1929900747]
+
+[node name="RespawnPoint3" parent="Node2D" unique_id=1267886851 instance=ExtResource("5_g1w1u")]
+position = Vector2(93, -21)
+
+[node name="RespawnPoint4" parent="Node2D" unique_id=961380822 instance=ExtResource("5_g1w1u")]
+position = Vector2(103, -21)
+
+[node name="RespawnPoint5" parent="Node2D" unique_id=1844797228 instance=ExtResource("5_g1w1u")]
+position = Vector2(8, -21)
+
+[node name="RespawnPoint6" parent="Node2D" unique_id=704907344 instance=ExtResource("5_g1w1u")]
+position = Vector2(-5, -21)
+
+[node name="mtr4-mtr5" type="Area2D" parent="." unique_id=1173369095]
+position = Vector2(229, -35)
+collision_mask = 2
+script = ExtResource("6_iccve")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mtr4-mtr5" unique_id=2083767460]
+position = Vector2(-35.5, -48.75)
+shape = SubResource("RectangleShape2D_iccve")
+
+[node name="TransitionSprite2" type="Sprite2D" parent="mtr4-mtr5" unique_id=909383142]
+position = Vector2(-34, -26.711765)
+rotation = 3.1415927
+scale = Vector2(1, 1.3034927)
+texture = ExtResource("6_1gsx5")
+flip_h = true
+
+[node name="TransitionSprite3" type="Sprite2D" parent="mtr4-mtr5" unique_id=1665663687]
+position = Vector2(-34, -110)
+rotation = 3.1415927
+scale = Vector2(1, 1.3034927)
+texture = ExtResource("6_1gsx5")
+flip_h = true
+
+[node name="lighting" type="Node2D" parent="." unique_id=714323371]
+
+[node name="Sun" type="DirectionalLight2D" parent="lighting" unique_id=1614014398]
+rotation = 0.2617994
+scale = Vector2(0.99999994, 0.99999994)
+energy = 0.2
+range_z_min = -9
+range_z_max = 19
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 1)
+shadow_filter = 2
+
+[connection signal="body_entered" from="mtr4-mtr5" to="mtr4-mtr5" method="_on_body_entered"]
