@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://blny2fja5sywx"]
+[gd_scene format=4 uid="uid://ug30agdvwsm"]
 
 [ext_resource type="Texture2D" uid="uid://ci36atarfkeka" path="res://Assets/sprites/CaveBG.png" id="1_cqeoa"]
 [ext_resource type="Script" uid="uid://bf7sjeigv75g0" path="res://scripts/room_scripts/cave_3.gd" id="1_um8wg"]
