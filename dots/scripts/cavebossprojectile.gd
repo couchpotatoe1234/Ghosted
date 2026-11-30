@@ -20,6 +20,6 @@ func launch(target_pos: Vector2) -> void:
 func destroy_self() -> void:
 	$Sprite2D.visible = false
 	$"breakparticles FX/GPUParticles2D".restart()
-	$Breaksound.play()
+	$breaksound.play()
 	await get_tree().create_timer(2).timeout
 	queue_free()
