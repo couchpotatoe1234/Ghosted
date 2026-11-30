@@ -3,14 +3,20 @@ This is a platformer/metroidvania style game built in Godot with the art made us
 
 ![App Screenshot](images/image_4.png)  
 
-Most recent updates to game: 0.10.0: Not too many noticeable changes added this week, though some things were rather important bug fixes. Fixed bug where the player would change position after the rooms were instantiated, so the player would sometimes accidentally hit an Area2D, triggering a room transition that was never intended. There was also drastic improvement to the lighting situation in Room 3 and the cave levels. Its now a lot darker, with simple PointLight2Ds serving as the only illumination in the darkness. Preparation for transitions into the first major boss fight is being prepped, in the cave levels.  
+Most recent updates to game: 0.11.0: A couple of noticeable changes implemented this week, including a new enemy, which is in development (inspired by a goat) and a new boss arena down in the cave levels. It features a boss in the making which can throw things, and jump around the arena. It will be safeguarding an ability, likely to be double jump, and also some lore. The seller of heals has been moved and given better conversation for player entertainment/enjoyability/immersion.  
 
-![App Screenshot](images/image_27.png)  
+![App Screenshot](images/image_29.png)  
 
-![App Screenshot](images/image_28.png)  
+![App Screenshot](images/image_30.png)  
+
+![App Screenshot](images/image_31.png)  
+
+![App Screenshot](images/image_32.png)  
 
 to see images of previous development, check the images folder in the repo
 previous updates:  
+
+ 0.10.0: Not too many noticeable changes added this week, though some things were rather important bug fixes. Fixed bug where the player would change position after the rooms were instantiated, so the player would sometimes accidentally hit an Area2D, triggering a room transition that was never intended. There was also drastic improvement to the lighting situation in Room 3 and the cave levels. Its now a lot darker, with simple PointLight2Ds serving as the only illumination in the darkness. Preparation for transitions into the first major boss fight is being prepped, in the cave levels.  
 
 0.9.0: Not too much added this week, due to time restrictions and a game jam. The things that were added include new lighting for the various levels and a bit of art for NPCs.  
 
