@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://d1l5h6y70wdec" path="res://scenes/enemy_1.tscn" id="6_v4356"]
 [ext_resource type="Script" uid="uid://qspbvcvmwbw2" path="res://scripts/transition_scripts/mtr2-mtr3.gd" id="8_qg30h"]
 [ext_resource type="PackedScene" uid="uid://beo3miagmv876" path="res://scenes/respawn_point.tscn" id="9_iu41l"]
+[ext_resource type="PackedScene" uid="uid://pftbhejckfs5" path="res://scenes/soul.tscn" id="12_tptvy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nu2wh"]
 texture = ExtResource("3_nu2wh")
@@ -274,9 +275,6 @@ position = Vector2(2514, -85)
 [node name="Platform1" parent="Platforms" unique_id=1134652743 instance=ExtResource("3_poevf")]
 position = Vector2(-1381, -21)
 
-[node name="Node" type="Node2D" parent="." unique_id=1948612952]
-position = Vector2(75, -91)
-
 [node name="Respawn Points" type="Node2D" parent="." unique_id=1028987716]
 position = Vector2(2514, -85)
 
@@ -384,6 +382,25 @@ shape = SubResource("RectangleShape2D_2hjt5")
 position = Vector2(-656, -164)
 scale = Vector2(1, 1.15625)
 texture = ExtResource("6_8capw")
+
+[node name="Soul" parent="." unique_id=571238610 instance=ExtResource("12_tptvy")]
+position = Vector2(954, -108)
+
+[node name="lighting" type="Node2D" parent="." unique_id=27603786]
+
+[node name="Sun" type="DirectionalLight2D" parent="lighting" unique_id=2072179333]
+rotation = 0.2617994
+scale = Vector2(0.99999994, 0.99999994)
+energy = 0.1
+range_z_min = -9
+range_z_max = 19
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 1)
+shadow_filter = 2
+shadow_filter_smooth = 3.0
+
+[node name="Node" type="Node2D" parent="." unique_id=1948612952]
+position = Vector2(1855, -213)
 
 [connection signal="body_entered" from="mtr2-mtr1" to="mtr2-mtr1" method="_on_body_entered"]
 [connection signal="body_entered" from="mtr2-mtr3" to="mtr2-mtr3" method="_on_body_entered"]

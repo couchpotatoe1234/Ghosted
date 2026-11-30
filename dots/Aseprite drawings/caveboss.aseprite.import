@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://cg4omxox15w0r"
+path="res://.godot/imported/caveboss.aseprite-9534fdb7bcdf65e3ea8b7bde4f0316fc.res"
+
+[deps]
+
+source_file="res://Aseprite drawings/caveboss.aseprite"
+dest_files=["res://.godot/imported/caveboss.aseprite-9534fdb7bcdf65e3ea8b7bde4f0316fc.res"]
+
+[params]
+
