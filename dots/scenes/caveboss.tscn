@@ -23,10 +23,12 @@ shape = SubResource("RectangleShape2D_gkdic")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=983951573]
 shape = SubResource("RectangleShape2D_bwsh6")
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=9216180]
+[node name="Hitbox" type="Area2D" parent="." unique_id=9216180 groups=["normal_enemy", "pogoable"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1466153096]
 shape = SubResource("RectangleShape2D_y2sm4")
 
 [node name="StateTimer" type="Timer" parent="." unique_id=541713133]
 one_shot = true
+
+[connection signal="timeout" from="StateTimer" to="." method="_on_state_timer_timeout"]

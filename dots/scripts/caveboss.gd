@@ -13,10 +13,10 @@ var facing_dir: int = 1
 var burrow_timer
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 @onready var state_timer: Timer = $StateTimer
+const PROJECTILE = preload("res://scenes/projectile.tscn")
 
 func _ready() -> void: 
 	player = get_tree().get_first_node_in_group("player")
-	print(player)
 	change_state(State.IDLE)
 
 func _physics_process(delta: float) -> void:
@@ -27,8 +27,14 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0, 20)
 		State.DASH:
 			velocity.x = facing_dir * dash_speed
-			if is_on_wall():
+			if abs(player.global_position.x - global_position.x) < 50:
+				pick_next_attack()
+			elif is_on_wall():
 				change_state(State.BURROW_FLOOR)
+		State.MELEE1, State.MELEE2:
+			velocity.x = move_toward(velocity.x, 0, 50)
+		State.RANGED:
+			velocity.x = move_toward(velocity.x, 0, 50)
 		State.JUMP:
 			if is_on_ceiling():
 				change_state(State.BURROW_CEILING)
@@ -36,12 +42,17 @@ func _physics_process(delta: float) -> void:
 			velocity = Vector2.ZERO
 			var target_x = clamp(player.global_position.x, -200, 200)
 			global_position.x = move_toward(global_position.x, target_x, 250 * delta)
-			if abs(global_position.x - target_x) < 10.0 and burrow_timer > 0:
-				change_state(State.EMERGE_CEILING)
 		State.EMERGE_CEILING:
 			velocity.x = 0
 			if is_on_floor():
 				change_state(State.IDLE)
+		State.BURROW_FLOOR:
+			velocity = Vector2.ZERO
+		State.EMERGE_FLOOR:
+			velocity.x = 0
+			if is_on_floor():
+				change_state(State.IDLE)
+	move_and_slide()
 			
 
 func change_state(new_state: State) -> void:
@@ -56,14 +67,52 @@ func change_state(new_state: State) -> void:
 		State.DASH:
 			anim_player.play("dash")
 			state_timer.start(0.6)
+		State.MELEE1:
+			anim_player.play("melee1")
+			state_timer.start(0.4)
+		State.MELEE2:
+			anim_player.play("melee2")
+			state_timer.start(0.4)
+		State.RANGED:
+			anim_player.play("ranged")
+			ranged_attack()
+			state_timer.start(0.8)
 		State.JUMP:
 			anim_player.play("jump")
 			velocity.y = jump_speed
 			velocity.x = facing_dir * 200.0
 		State.BURROW_CEILING:
 			anim_player.play("ceiling_burrow")
+			state_timer.start(1.5)
 		State.EMERGE_CEILING:
 			anim_player.play("ceiling_emerge")
+			velocity.y = 600.0
 		State.BURROW_FLOOR:
 			velocity = Vector2.ZERO
 			anim_player.play("floor_burrow")
+			state_timer.start(1.0)
+		State.EMERGE_FLOOR:
+			global_position.x = player.global_position.x
+			anim_player.play("floor_emerge")
+
+func ranged_attack() -> void:
+	var projectile = PROJECTILE.instantiate
+	projectile.global_position = global_position + Vector2(facing_dir * 30, -10)
+	projectile.direction = Vector2(facing_dir, -0.2). normalized()
+	get_tree().current_scene.add_child(projectile)
+
+func _on_state_timer_timeout() -> void:
+	match current_state:
+		State.IDLE:
+			pick_next_attack()
+		State.DASH:
+			change_state(State.BURROW_FLOOR)
+		State.MELEE1, State.MELEE2, State.RANGED:
+			change_state(State.IDLE)
+		State.BURROW_CEILING:
+			change_state(State.EMERGE_CEILING)
+		State.BURROW_FLOOR:
+			change_state(State.EMERGE_FLOOR)
+
+func pick_next_attack() -> void:
+	pass
