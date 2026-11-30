@@ -990,24 +990,12 @@ random_pitch = 1.1892071
 streams_count = 1
 stream_0/stream = ExtResource("11_d3wef")
 
-[sub_resource type="Gradient" id="Gradient_o4126"]
-offsets = PackedFloat32Array(0, 0.18508998)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_o4126"]
-gradient = SubResource("Gradient_o4126")
-width = 750
-height = 750
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
 [node name="Player" type="CharacterBody2D" unique_id=1860738924 groups=["pauseable", "player"]]
-z_index = 9
+z_index = 10
 collision_layer = 2
 script = ExtResource("1_p0vlq")
 
 [node name="PlayerSprite" type="Sprite2D" parent="." unique_id=1639785637]
-z_index = 11
 position = Vector2(0, -16)
 texture = ExtResource("2_70d11")
 hframes = 20
@@ -1015,6 +1003,7 @@ vframes = 12
 
 [node name="Attack-down-long" type="Sprite2D" parent="PlayerSprite" unique_id=2032199800]
 visible = false
+z_index = 12
 position = Vector2(0, 12)
 scale = Vector2(-1, 1)
 texture = ExtResource("3_70d11")
@@ -1022,18 +1011,21 @@ hframes = 6
 
 [node name="Hurt" type="Sprite2D" parent="PlayerSprite" unique_id=420660208]
 visible = false
+z_index = 12
 position = Vector2(0, 3)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("4_70d11")
 
 [node name="Attack-side-long" type="Sprite2D" parent="PlayerSprite" unique_id=339125822]
 visible = false
+z_index = 12
 position = Vector2(11, 0)
 texture = ExtResource("5_qu4a1")
 hframes = 6
 
 [node name="Attack-up-long" type="Sprite2D" parent="PlayerSprite" unique_id=1355934485]
 visible = false
+z_index = 12
 position = Vector2(0, -10)
 texture = ExtResource("6_70d11")
 hframes = 6
@@ -1101,7 +1093,6 @@ one_shot = true
 explosiveness = 0.75
 randomness = 0.27
 use_fixed_seed = true
-seed = 1458487488
 process_material = SubResource("ParticleProcessMaterial_gkdic")
 
 [node name="SlashSound" type="AudioStreamPlayer" parent="." unique_id=1838508463]
@@ -1129,14 +1120,6 @@ max_polyphony = 10
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=647725721]
 position = Vector2(0, -16)
 current = true
-
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=8180914]
-position = Vector2(0, -13)
-energy = 0.25
-range_z_min = -9
-range_z_max = 20
-range_layer_max = 20
-texture = SubResource("GradientTexture2D_o4126")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_finished"]
 [connection signal="area_entered" from="Hurtbox" to="." method="_damaged"]

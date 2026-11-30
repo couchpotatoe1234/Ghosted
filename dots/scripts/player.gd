@@ -13,7 +13,6 @@ const ATTACK_COOLDOWN : float = 0.28
 @onready var attack_down: Area2D = $"Attack-down-long"
 @onready var attack_up: Area2D = $"Attack-up-long"
 @onready var attack_side: Area2D = $"Attack-side-long"
-@onready var heal_particles: GPUParticles2D = $"HealParticles/GPUParticles2D"
 var current_state: String = ""
 var fall_height: float = 0.0
 var facing := 1
@@ -250,9 +249,8 @@ func attack() -> void:
 func respawn_at_checkpoint() -> void:
 	if is_invulnerable:
 		return
-	GameManager.health -= 1
-	if not GameManager.health <= 0:
-		transition_layer.fade_out()
+	transition_layer.fade_out()
+
 	unturnable = false
 	if camera:
 		var tween = create_tween()
@@ -265,12 +263,11 @@ func respawn_at_checkpoint() -> void:
 	is_invulnerable = true
 	velocity.y = -250
 	velocity.x = 0
+	GameManager.health -= 1
 	health_changed.emit(GameManager.health, max_health)
 	if GameManager.health <= 0:
 		die()
 		return
-	await get_tree().create_timer(0.5).timeout
-	velocity = Vector2.ZERO
 	await transition_layer.fade_out() 
 	global_position = GameManager.last_respawn_position
 	velocity = Vector2.ZERO
@@ -281,7 +278,6 @@ func respawn_at_checkpoint() -> void:
 	GameManager.controls_allowed = true
 
 func _on_game_started() -> void:
-	GameManager.health = max_health
 	health_changed.emit(GameManager.health, max_health)
 	sprite.flip_h = GameManager.save_facing
 	facing = -1 if GameManager.save_facing else 1
@@ -353,6 +349,12 @@ func disable_collision() -> void:
 func enable_collision() -> void:
 	$Hurtbox/CollisionShape2D.set_deferred("disabled", false)
 
+func get_facing() -> int:
+	return facing
+
+func register_companion() -> void:
+	CompanionManager.register_player(self)
+
 func heal() -> void:
 	if GameManager.health <= 0:
 		return
@@ -362,15 +364,17 @@ func heal() -> void:
 		return
 	GameManager.heals -= 1
 	get_tree().call_group("hud", "change_heals")
+	
 	GameManager.health = mini(GameManager.health + 3, max_health)
 	health_changed.emit(GameManager.health, max_health)
+	
 	change_state("heal")
-	heal_particles.restart()
+	
 	var healer_node = get_tree().get_first_node_in_group("healer")
 	if is_instance_valid(healer_node) and healer_node.has_method("heal"):
 		healer_node.heal()
-	await get_tree().create_timer(0.25).timeout
-	GameManager.hitstop(1, 0.25)
+	await get_tree().create_timer(0.35).timeout
+	GameManager.hitstop(1)
 
 func _on_main_respawned() -> void:
 	is_invulnerable = false

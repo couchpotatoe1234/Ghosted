@@ -17,9 +17,6 @@ func _ready() -> void:
 	if player:
 		player.hide()
 		player.process_mode = PROCESS_MODE_DISABLED
-	if healer:
-		healer.hide()
-		healer.process_mode = PROCESS_MODE_DISABLED
 	if pause_menu:
 		pause_menu.return_to_menu_requested.connect(return_to_main_menu)
 	GameManager.boss_defeated = false
@@ -29,8 +26,6 @@ func _ready() -> void:
 	
 func load_main_menu() -> void:
 	GameManager.can_pause = false
-	if hud:
-		hud.set_deferred("visible", false)
 	var menu_scene = load("res://scenes/MainMenu.tscn").instantiate()
 	level_container.add_child(menu_scene)
 	menu_scene.play_pressed.connect(_on_start_game)
@@ -50,9 +45,8 @@ func _on_start_game() -> void:
 		player.set_physics_process(true)
 		player.change_state("idle")
 		game_started.emit()
-	if healer:
-		healer.set_physics_process(true)
 	change_level(GameManager.last_level, GameManager.last_save_point)
+	player.register_companion()
 
 func change_level(level_path: String, spawn_position: Vector2 = Vector2.ZERO, _spawn_velocity: Vector2 = Vector2.ZERO) -> void:
 	GameManager.controls_allowed = false
@@ -68,9 +62,6 @@ func change_level(level_path: String, spawn_position: Vector2 = Vector2.ZERO, _s
 		hud.set_deferred("visible", false)
 	if transition_layer:
 		await transition_layer.fade_out()
-	if player:
-		player.global_position = spawn_position
-	await get_tree().process_frame
 	if current_level_node:
 		current_level_node.queue_free()
 		await current_level_node.tree_exited
@@ -81,9 +72,15 @@ func change_level(level_path: String, spawn_position: Vector2 = Vector2.ZERO, _s
 		current_level_node = level_resource.instantiate()
 		level_container.add_child(current_level_node)
 		if "camera_limits" in current_level_node and player.has_node("Camera2D"):
-			change_camera(current_level_node.camera_limits, 2.5)
+			var cam: Camera2D = player.get_node("Camera2D")
+			var rect: Rect2 = current_level_node.camera_limits
+			cam.limit_left = int(rect.position.x)
+			cam.limit_top = int(rect.position.y)
+			cam.limit_right = int(rect.position.x + rect.size.x)
+			cam.limit_bottom = int(rect.position.y + rect.size.y)
 	if player:
 		player.set_physics_process(true)
+		player.global_position = spawn_position
 		player.process_mode = Node.PROCESS_MODE_INHERIT
 		changed_level.emit()
 		player.show()
@@ -93,7 +90,6 @@ func change_level(level_path: String, spawn_position: Vector2 = Vector2.ZERO, _s
 		healer.show()
 		healer._ready()
 		healer.set_physics_process(true)
-		healer.process_mode = Node.PROCESS_MODE_INHERIT
 	if hud:
 		hud.set_deferred("visible", true)
 	if transition_layer:
@@ -101,6 +97,7 @@ func change_level(level_path: String, spawn_position: Vector2 = Vector2.ZERO, _s
 		await get_tree().create_timer(0.5).timeout
 		GameManager.can_pause = true
 		GameManager.controls_allowed = true
+	player.register_companion()
 			
 func return_to_main_menu() -> void:
 	GameManager.controls_allowed = false
@@ -108,17 +105,11 @@ func return_to_main_menu() -> void:
 	if player:
 		player.velocity = Vector2.ZERO
 		player.set_physics_process(false)
-	if healer:
-		healer.velocity = Vector2.ZERO
-		healer.set_physics_process(false)
 	if transition_layer:
 		await transition_layer.fade_out()
 	if player:
 		player.hide()
-		player.process_mode = PROCESS_MODE_DISABLED
-	if healer:
-		healer.hide()
-		healer.process_mode = PROCESS_MODE_DISABLED
+		player.process_mode = Node.PROCESS_MODE_DISABLED
 	if current_level_node:
 		current_level_node.queue_free()
 		current_level_node = null
@@ -132,31 +123,3 @@ func return_to_main_menu() -> void:
 func _on_player_respawn() -> void:
 	change_level(GameManager.last_level, GameManager.last_save_point)
 	respawned.emit()
-
-func change_camera(limits: Rect2, zoom: float) -> void:
-	var cam: Camera2D = player.get_node("Camera2D")
-	print(limits)
-	print(zoom)
-	cam.limit_left = int(limits.position.x)
-	cam.limit_top = int(limits.position.y)
-	cam.limit_right = int(limits.position.x + limits.size.x)
-	cam.limit_bottom = int(limits.position.y + limits.size.y)
-	cam.zoom.x = zoom
-	cam.zoom.y = zoom
-	
-func player_move_start(pos: Vector2, cont: bool) -> void:
-	GameManager.controls_allowed = false
-	GameManager.can_pause = false
-	player.velocity = Vector2.ZERO
-	await transition_layer.fade_out()
-	player.global_position = pos
-	if cont:
-		player_move_end()
-
-	
-func player_move_end() -> void:
-	transition_layer.fade_in()
-	await get_tree().create_timer(0.5).timeout
-	GameManager.controls_allowed = true
-	GameManager.can_pause = true
-	
