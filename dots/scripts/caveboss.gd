@@ -3,8 +3,8 @@ extends CharacterBody2D
 enum State { IDLE, CHASE, DASH, MELEE1, MELEE2, RANGED, BURROW_FLOOR, BURROW_CEILING, EMERGE_FLOOR, EMERGE_CEILING, JUMP, DIE, HIT}
 
 var current_health: int = 30
-var move_speed: float = 120.0
-var dash_speed: float = 450.0
+var move_speed: float = 150
+var dash_speed: float = 500
 var jump_speed: float = -900.0
 var current_state: State = State.IDLE
 var phase: int = 1
@@ -76,14 +76,14 @@ func change_state(new_state: State) -> void:
 	facing_dir = sign(player.global_position.x - global_position.x)
 	if facing_dir== 0: facing_dir = 1
 	$Sprite2D.flip_h = (facing_dir < 0)
-	
+	print(current_state)
 	match current_state:
 		State.IDLE:
 			anim_player.play("idle")
 			state_timer.start(1.2)
 		State.DASH:
 			anim_player.play("dash")
-			state_timer.start(0.6)
+			state_timer.start(2.5)
 		State.MELEE1:
 			anim_player.play("melee1")
 			state_timer.start(0.4)
